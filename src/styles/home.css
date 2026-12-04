@@ -1,0 +1,40 @@
+.spa-home {
+  --home-content-width: 96rem;
+}
+
+@media (min-width: 64rem) {
+  .spa-home :is(.spa-about-container, .services-container, .offers-container, .spa-gallery-container, .contact-container) {
+    width: min(94%, var(--home-content-width));
+    max-width: none;
+  }
+
+  .spa-home .services-container {
+    padding-inline: 0;
+  }
+
+  .spa-home .about-visual {
+    height: clamp(35rem, 43vw, 43rem);
+  }
+
+  .spa-home .about-secondary-image {
+    height: clamp(13.75rem, 17vw, 17rem);
+  }
+
+  .spa-home .spa-gallery-grid {
+    grid-auto-rows: clamp(16rem, 19vw, 20rem);
+  }
+}
+
+@media (min-width: 75rem) {
+  .spa-home :is(.about-heading, .services-heading, .offers-heading h2, .contact-heading h2) {
+    font-size: clamp(3.75rem, 4.6vw, 4.5rem);
+  }
+
+  .spa-home .gallery-section-heading h2 {
+    font-size: clamp(3.875rem, 5.15vw, 4.75rem);
+  }
+
+  .spa-home :is(.about-description p, .offers-heading-description, .gallery-section-heading p, .contact-heading-description) {
+    font-size: 1.0625rem;
+  }
+}

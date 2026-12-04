@@ -1,0 +1,863 @@
+.offers-page {
+  background: var(--background);
+  color: var(--foreground);
+  overflow: hidden;
+}
+
+
+/* =========================================
+   OFFERS SECTION
+========================================= */
+
+.offers-section {
+  position: relative;
+  padding: 100px 0;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.offers-container {
+  position: relative;
+  z-index: 2;
+  width: min(1320px, 92%);
+  margin: 0 auto;
+}
+
+.offers-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--gold) 6%, transparent);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.offers-glow-left {
+  top: 0;
+  left: -180px;
+}
+
+.offers-glow-right {
+  right: -180px;
+  bottom: 0;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.offers-heading {
+  max-width: 800px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.offers-subheading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--accent);
+}
+
+.offers-subheading span {
+  width: 35px;
+  height: 1px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.offers-subheading p {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.offers-heading h2 {
+  font-family: var(--font-section);
+  font-size: clamp(35px, 5vw, 58px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--heading);
+  margin: 0 0 20px;
+}
+
+.offers-heading-description {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.offers-heading-line {
+  width: 100px;
+  height: 2px;
+  margin: 25px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    transparent
+  );
+}
+
+
+/* =========================================
+   OFFERS GRID
+========================================= */
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+
+
+/* =========================================
+   OFFER CARD
+========================================= */
+
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--action-line);
+  border-radius: 18px;
+  background: var(--white);
+  overflow: hidden;
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+  box-shadow: var(--shadow);
+}
+
+.offer-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 15px 45px color-mix(in srgb, var(--gold) 8%, transparent);
+}
+
+
+/* =========================================
+   OFFER IMAGE
+========================================= */
+
+.offer-card-image {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--primary);
+  --heading: var(--text-light);
+  --foreground: var(--text-light);
+}
+
+.offer-card-photo {
+  object-fit: cover;
+}
+
+.offer-card-poster {
+  aspect-ratio: 1156 / 1515;
+}
+
+.offer-card-poster .offer-card-photo {
+  object-fit: contain;
+}
+
+.offer-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--primary-dark), color-mix(in srgb, var(--primary-dark) 60%, transparent) 30%, transparent 65%);
+  pointer-events: none;
+}
+
+
+/* =========================================
+   DISCOUNT BADGE
+========================================= */
+
+.offer-discount {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--gold-light);
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--font-ui);
+}
+
+
+/* =========================================
+   CATEGORY AND DURATION
+========================================= */
+
+.offer-category {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--primary-dark) 86%, transparent);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.offer-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--foreground);
+  font-size: 14px;
+}
+
+
+/* =========================================
+   OFFER CONTENT
+========================================= */
+
+.offer-card-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: clamp(16px, 2vw, 24px);
+}
+
+.offer-card-title {
+  margin: 0;
+  color: var(--heading);
+  font-family: var(--font-section);
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.offer-card-content {
+  display: grid;
+  gap: 16px;
+  padding: 18px 20px 0;
+}
+
+.offer-description {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+
+/* =========================================
+   FEATURES LIST
+========================================= */
+
+.offer-features {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.offer-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.offer-features svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   OFFER PRICING
+========================================= */
+
+.offer-pricing {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  padding: 14px 0 0;
+  border-top: 1px solid var(--action-line);
+}
+
+.offer-price-label {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.offer-price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.offer-current-price {
+  color: var(--heading);
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.offer-original-price {
+  font-size: 14px;
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.offer-saving {
+  color: var(--whatsapp);
+  background: color-mix(in srgb, var(--whatsapp) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--whatsapp) 35%, transparent);
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   VALIDITY
+========================================= */
+
+.offer-validity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.offer-validity svg {
+  color: var(--accent);
+}
+
+
+/* =========================================
+   BOOKING BUTTONS
+========================================= */
+
+.offer-card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding: 16px 20px 20px;
+}
+
+.offer-card-buttons > * {
+  flex: 1 0 105px;
+}
+
+.offer-call-btn,
+.offer-whatsapp-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 12px;
+  min-height: 46px;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  color: var(--whatsapp-ink);
+  background: transparent;
+  border: 1px solid var(--whatsapp-ink);
+  font-family: var(--font-ui);
+}
+
+
+.offer-whatsapp-btn {
+  color: var(--whatsapp-ink);
+  border: 1px solid var(--whatsapp-ink);
+  background: transparent;
+  font-family: var(--font-ui);
+}
+
+.offer-whatsapp-btn:not(:disabled):hover {
+  background: var(--whatsapp);
+  color: var(--white);
+  border-color: var(--whatsapp);
+}
+
+.offer-card-buttons button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   VIEW ALL BUTTON
+========================================= */
+
+.offers-view-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.offers-view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  padding: 15px 30px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--heading);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.offers-view-btn:hover {
+  background: var(--primary);
+  color: var(--text-light);
+  border-color: var(--primary);
+}
+
+.offers-view-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.offers-view-btn:hover svg {
+  transform: translateX(5px);
+}
+
+
+/* =========================================
+   EMPTY OFFERS STATE
+========================================= */
+
+.offers-empty {
+  border: 1px solid var(--action-line);
+  border-radius: 20px;
+  background: var(--background-secondary);
+  padding: 60px 25px;
+  text-align: center;
+}
+
+.offers-empty > svg {
+  color: var(--accent);
+  margin: 0 auto 20px;
+}
+
+.offers-empty h3 {
+  color: var(--heading);
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.offers-empty p {
+  color: var(--muted);
+  margin-bottom: 25px;
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   OFFERS PAGE HERO BANNER
+========================================= */
+
+.offers-page-banner {
+  min-height: 480px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--primary-dark);
+}
+
+.offers-banner-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary-dark) 62%, transparent), color-mix(in srgb, var(--primary-dark) 86%, transparent), var(--primary-dark));
+}
+
+.offers-banner-content {
+  position: relative;
+  z-index: 2;
+  width: min(850px, 90%);
+  margin: 0 auto;
+  padding: 100px 0 70px;
+  text-align: center;
+}
+
+.offers-banner-content h1 {
+  font-family: var(--font-heading);
+
+  color: var(--heading);
+  font-size: clamp(42px, 7vw, 78px);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 15px 0 25px;
+}
+
+.offers-banner-description {
+  color: var(--foreground);
+  max-width: 650px;
+  margin: 0 auto 30px;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.offers-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--heading);
+}
+
+.offers-breadcrumb a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.offers-breadcrumb a:hover {
+  color: var(--accent);
+}
+
+
+/* =========================================
+   BENEFITS SECTION
+========================================= */
+
+.offers-benefits-section {
+  padding: 90px 0;
+  background: var(--background-secondary);
+  border-top: 1px solid var(--action-line);
+  border-bottom: 1px solid var(--action-line);
+}
+
+.offers-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.offers-benefit-card {
+  padding: 35px 22px;
+  background: var(--white);
+  border: 1px solid var(--action-line);
+  border-radius: 16px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.offers-benefit-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-5px);
+}
+
+.offers-benefit-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 70px;
+  height: 70px;
+
+  border-radius: 50%;
+  border: 1px solid var(--action-line);
+  background: color-mix(in srgb, var(--gold) 5%, transparent);
+  color: var(--accent);
+  margin: 0 auto 22px;
+}
+
+.offers-benefit-card h3 {
+  color: var(--heading);
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.offers-benefit-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   FAQ SECTION
+========================================= */
+
+.offers-faq-section {
+  padding: 100px 0;
+}
+
+.offers-faq-container {
+  width: min(850px, 92%);
+  margin: 0 auto;
+}
+
+.offers-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.offers-faq-item {
+  padding: 23px;
+  border: 1px solid var(--action-line);
+  border-radius: 12px;
+  background: var(--background-secondary);
+}
+
+.offers-faq-item summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--heading);
+  font-size: 15px;
+  font-weight: 500;
+  list-style: none;
+}
+
+.offers-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.offers-faq-item summary svg {
+  flex-shrink: 0;
+  color: var(--accent);
+  transition: transform 0.3s ease;
+}
+
+.offers-faq-item[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.offers-faq-item p {
+  margin: 20px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--action-line);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+
+/* =========================================
+   FINAL CTA
+========================================= */
+
+.offers-cta-section {
+  padding: 0 4% 100px;
+}
+
+.offers-cta {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 70px 30px;
+  border: 1px solid var(--action-line);
+  border-radius: 24px;
+  text-align: center;
+
+  background: var(--primary);
+}
+
+.offers-cta > svg {
+  display: block;
+  margin: 0 auto 20px;
+  color: var(--accent);
+}
+
+.offers-cta > span {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--accent);
+}
+
+.offers-cta h2 {
+  font-family: var(--font-section);
+
+  color: var(--heading);
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.offers-cta p {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.offers-cta-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.offers-cta-buttons a {
+  min-width: 170px;
+  padding: 15px 25px;
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.offers-page a:focus-visible,
+.offers-section a:focus-visible,
+.offers-faq-item summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 5px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .offers-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 959px) {
+  .offers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 679px) {
+  .offers-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 640px) {
+  .offers-section,
+  .offers-benefits-section,
+  .offers-faq-section {
+    padding: 65px 0;
+  }
+
+  .offers-benefits-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .offers-heading {
+    margin-bottom: 35px;
+  }
+
+  .offers-heading h2 {
+    font-size: 35px;
+  }
+
+  .offers-subheading {
+    gap: 7px;
+  }
+
+  .offers-subheading p {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .offers-subheading span {
+    width: 15px;
+  }
+
+  .offer-current-price {
+    font-size: 27px;
+  }
+
+  .offers-page-banner {
+    min-height: 380px;
+    background: var(--primary-dark);
+  }
+
+  .offers-banner-content h1 {
+    font-size: 43px;
+    font-family: var(--font-heading);
+  }
+
+  .offers-banner-description {
+    font-size: 14px;
+  }
+
+  .offers-cta-section {
+    padding-bottom: 65px;
+  }
+
+  .offers-cta {
+    padding: 45px 20px;
+    background: var(--primary);
+  }
+
+  .offers-cta-buttons {
+    flex-direction: column;
+  }
+
+  .offers-faq-item {
+    padding: 18px;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .offers-page *,
+  .offers-section * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

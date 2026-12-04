@@ -1,0 +1,117 @@
+.floating-contact {
+  position: fixed;
+  right: calc(0.875rem + env(safe-area-inset-right, 0px));
+  bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.floating-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.375rem 0.95rem 0.375rem 0.375rem;
+  border: 1px solid var(--floating-contact-border);
+  border-radius: 999px;
+  background-color: var(--floating-contact-background);
+  color: var(--floating-contact-foreground);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--primary-dark) 23%, transparent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  animation: floating-contact-enter 360ms ease-out backwards;
+  transition: transform 180ms ease, background-color 180ms ease;
+  font-family: var(--font-ui);
+}
+
+.floating-contact-call {
+  --floating-contact-background: var(--gold);
+  --floating-contact-hover: var(--gold-light);
+  --floating-contact-border: var(--gold-border);
+  --floating-contact-foreground: var(--primary-dark);
+  --floating-contact-icon-background: var(--gold-light);
+}
+
+.floating-contact-whatsapp {
+  --floating-contact-background: var(--primary);
+  --floating-contact-hover: var(--whatsapp);
+  --floating-contact-border: var(--gold-border);
+  --floating-contact-foreground: var(--text-light);
+  --floating-contact-icon-background: color-mix(in srgb, var(--whatsapp-light) 16%, transparent);
+  animation-delay: 90ms;
+}
+
+.floating-contact-icon {
+  display: grid;
+  flex: 0 0 2.375rem;
+  height: 2.375rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--floating-contact-icon-background);
+}
+
+.floating-contact-link:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--primary-dark);
+}
+
+@media (hover: hover) {
+  .floating-contact-link:hover {
+    transform: translateY(-3px);
+    background-color: var(--floating-contact-hover);
+  }
+}
+
+@keyframes floating-contact-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  .floating-contact {
+    right: calc(1.5rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 36rem) {
+  .floating-contact-link {
+    justify-content: center;
+    width: 3.125rem;
+    min-height: 3.125rem;
+    padding: 0;
+    font-family: var(--font-ui);
+  }
+
+  .floating-contact-icon {
+    background: transparent;
+  }
+
+  .floating-contact-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-contact-link {
+    animation: none;
+    transition: none;
+    font-family: var(--font-ui);
+  }
+
+  .floating-contact-link:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,683 @@
+.spa-about-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: var(--background);
+  padding: 120px 0 80px;
+}
+
+/* Background Decoration */
+
+.about-decoration {
+  position: absolute;
+  top: -120px;
+  right: -130px;
+
+  color: var(--gold-ink);
+  opacity: 0.07;
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Main Container */
+
+.spa-about-container {
+  width: 88%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.about-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 90px;
+}
+
+/* ==========================================
+   IMAGE COMPOSITION
+========================================== */
+
+.about-visual {
+  position: relative;
+  min-width: 0;
+  height: 590px;
+  padding: 20px 30px 50px 20px;
+}
+
+/* Decorative Golden Frame */
+
+.about-image-frame {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+
+  width: 78%;
+  height: 84%;
+
+  border: 1px solid var(--gold-border);
+  border-radius: 6px 110px 6px 6px;
+
+  pointer-events: none;
+}
+
+/* Main Spa Image */
+
+.about-main-image {
+  position: relative;
+
+  width: 88%;
+  height: 100%;
+
+  overflow: hidden;
+  border-radius: 6px 110px 6px 6px;
+
+  background: var(--primary);
+  box-shadow: var(--shadow);
+}
+
+.about-main-image::after,
+.about-secondary-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--gold-light) 12%, transparent), transparent 48%, color-mix(in srgb, var(--primary-dark) 30%, transparent));
+}
+
+.about-photo {
+  object-fit: cover;
+}
+
+/* Overlapping Secondary Image */
+
+.about-secondary-image {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 20px;
+
+  width: 49%;
+  height: 230px;
+
+  overflow: hidden;
+
+  border: 8px solid var(--background);
+  border-radius: 4px 4px 55px 4px;
+
+  background: var(--primary);
+  box-shadow: var(--shadow);
+}
+
+/* Premium Wellness Badge */
+
+.about-badge {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 100px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 24px 22px;
+
+  background: linear-gradient(
+    145deg,
+    var(--primary),
+    var(--primary-dark)
+  );
+
+  color: var(--gold-light);
+
+  border: 1px solid var(--gold-border);
+  border-radius: 4px;
+
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--primary-dark) 20%, transparent);
+}
+
+.about-badge strong {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.about-badge span {
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-light-muted);
+}
+
+.about-image-caption {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 20px;
+
+  color: var(--gold-ink);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* ==========================================
+   ABOUT CONTENT
+========================================== */
+
+.about-content {
+  position: relative;
+  min-width: 0;
+}
+
+.about-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 22px;
+
+  color: var(--gold-ink);
+
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.about-gold-line {
+  width: 45px;
+  height: 1px;
+  flex-shrink: 0;
+
+  background: var(--gold-border);
+}
+
+/* Main Heading */
+
+.about-heading {
+  margin: 0 0 25px;
+
+  font-family: var(--font-heading);
+  font-size: clamp(38px, 4vw, 64px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -1px;
+
+  color: var(--primary);
+}
+
+.about-heading span {
+  display: block;
+  margin-top: 8px;
+
+  color: var(--gold-ink);
+  font-style: italic;
+}
+
+/* Description */
+
+.about-description {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  margin-bottom: 30px;
+}
+
+.about-description p {
+  margin: 0;
+
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+/* ==========================================
+   ABOUT FEATURES
+========================================== */
+
+.about-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 15px;
+
+  margin-bottom: 35px;
+}
+
+.about-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+
+  color: var(--gold-ink);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  transition: all 0.35s ease;
+}
+
+.about-feature:hover .about-feature-icon {
+  background: var(--primary);
+  color: var(--gold-light);
+
+  transform: translateY(-3px);
+}
+
+.about-feature span {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   ABOUT BUTTONS
+========================================== */
+
+.about-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.about-primary-btn,
+.about-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 52px;
+  padding: 14px 24px;
+
+  border-radius: 4px;
+
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: all 0.35s ease;
+  font-family: var(--font-ui);
+}
+
+/* Dark Premium Button */
+
+.about-primary-btn {
+  background: var(--primary);
+  color: var(--gold-light);
+  border: 1px solid var(--primary);
+}
+
+.about-primary-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+/* Outline Button */
+
+.about-secondary-btn {
+  color: var(--primary);
+  border: 1px solid var(--gold-border);
+}
+
+.about-secondary-btn:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+.about-primary-btn svg,
+.about-secondary-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.about-primary-btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.about-secondary-btn:hover svg {
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   WELLNESS PHILOSOPHY
+========================================== */
+
+.about-philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  margin-top: 80px;
+  padding-top: 45px;
+
+  border-top: 1px solid var(--border);
+}
+
+.about-philosophy-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 20px 30px;
+  text-align: center;
+
+  border-inline-end: 1px solid var(--border);
+}
+
+.about-philosophy-card:last-child {
+  border-inline-end: none;
+}
+
+.about-philosophy-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 70px;
+  height: 70px;
+
+  margin-bottom: 18px;
+
+  color: var(--gold-ink);
+  background: color-mix(in srgb, var(--gold) 6%, transparent);
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  transition: all 0.4s ease;
+}
+
+.about-philosophy-card:hover .about-philosophy-icon {
+  background: var(--primary);
+  color: var(--gold-light);
+  transform: translateY(-5px);
+}
+
+.about-philosophy-card h3 {
+  margin: 0 0 10px;
+
+  color: var(--primary);
+  font-family: var(--font-section);
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.about-philosophy-card p {
+  margin: 0;
+
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Accessibility */
+
+.spa-about-section a:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 5px;
+}
+
+/* ==========================================
+   LAPTOP RESPONSIVE
+========================================== */
+
+@media (max-width: 1200px) {
+  .spa-about-section {
+    padding: 90px 0 60px;
+  }
+
+  .about-main-grid {
+    gap: 50px;
+  }
+
+  .about-visual {
+    height: 540px;
+  }
+
+  .about-heading {
+    font-size: 48px;
+  }
+
+  .about-feature span {
+    font-size: 12px;
+  }
+
+  .about-buttons {
+    gap: 12px;
+  }
+
+  .about-primary-btn,
+  .about-secondary-btn {
+    padding: 13px 18px;
+  }
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+  .spa-about-container {
+    width: 90%;
+  }
+
+  .about-main-grid {
+    gap: 35px;
+  }
+
+  .about-heading {
+    font-size: 40px;
+  }
+
+  .about-visual {
+    height: 520px;
+  }
+
+  .about-secondary-image {
+    height: 180px;
+    background: var(--primary);
+    box-shadow: var(--shadow);
+  }
+
+  .about-badge {
+    padding: 18px 15px;
+  }
+
+  .about-badge strong {
+    font-size: 20px;
+  }
+
+  .about-features-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .about-description p {
+    font-size: 14px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+  .spa-about-section {
+    padding: 65px 0 40px;
+  }
+
+  .spa-about-container {
+    width: 90%;
+  }
+
+  .about-main-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .about-visual {
+    width: 100%;
+    max-width: 540px;
+    height: 480px;
+
+    margin: 0 auto;
+    padding: 15px 20px 40px 15px;
+  }
+
+  .about-image-frame,
+  .about-main-image {
+    border-radius: 4px 75px 4px 4px;
+    background: var(--primary);
+    box-shadow: var(--shadow);
+  }
+
+  .about-secondary-image {
+    width: 46%;
+    height: 190px;
+
+    border-width: 6px;
+    background: var(--primary);
+    box-shadow: var(--shadow);
+  }
+
+  .about-badge {
+    bottom: 65px;
+  }
+
+  .about-subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .about-heading {
+    font-size: clamp(38px, 7vw, 52px);
+  }
+
+  .about-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .about-feature-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .about-philosophy-grid {
+    margin-top: 50px;
+    padding-top: 25px;
+  }
+
+  .about-philosophy-card {
+    padding: 15px 8px;
+  }
+
+  .about-philosophy-icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 12px;
+  }
+
+  .about-philosophy-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .about-philosophy-card h3 {
+    font-size: 24px;
+    font-family: var(--font-section);
+  }
+
+  .about-philosophy-card p {
+    font-size: 11px;
+  }
+}
+
+/* Small Mobile Devices */
+
+@media (max-width: 480px) {
+  .about-visual {
+    height: 390px;
+  }
+
+  .about-secondary-image {
+    height: 145px;
+    background: var(--primary);
+    box-shadow: var(--shadow);
+  }
+
+  .about-badge {
+    bottom: 60px;
+    padding: 15px 12px;
+  }
+
+  .about-badge svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .about-badge strong {
+    font-size: 19px;
+  }
+
+  .about-badge span {
+    font-size: 7px;
+  }
+
+  .about-image-caption {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+  }
+
+  .about-heading {
+    font-size: 38px;
+  }
+
+  .about-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .about-primary-btn,
+  .about-secondary-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .about-philosophy-card h3 {
+    font-size: 22px;
+    font-family: var(--font-section);
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .spa-about-section *,
+  .spa-about-section *::before,
+  .spa-about-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,475 @@
+.spa-navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  background: var(--background);
+  border-bottom: 1px solid var(--gold-border);
+
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Scrolled Navbar */
+
+.spa-navbar.scrolled {
+  background: color-mix(in srgb, var(--background) 96%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+/* Main Container */
+
+.spa-nav-container {
+  width: 94%;
+  max-width: 1440px;
+  min-height: 90px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  transition: min-height 0.35s ease;
+}
+
+.spa-navbar.scrolled .spa-nav-container {
+  min-height: 76px;
+}
+
+/* Brand Logo */
+
+.spa-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.spa-logo {
+  display: block;
+  width: 270px;
+  height: auto;
+  object-fit: contain;
+  transition: width 0.35s ease;
+}
+
+.spa-navbar.scrolled .spa-logo {
+  width: 245px;
+}
+
+/* Desktop Navigation */
+
+.spa-desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.spa-nav-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 12px 0;
+
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+
+  transition: color 0.3s ease;
+  font-family: var(--font-ui);
+}
+
+/* Golden Underline */
+
+.spa-desktop-nav .spa-nav-link::after {
+  content: "";
+
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+
+  height: 2px;
+  width: 0;
+
+  background: var(--gold-border);
+
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+.spa-nav-link:hover,
+.spa-nav-link.active {
+  color: var(--gold-ink);
+}
+
+.spa-desktop-nav .spa-nav-link:hover::after,
+.spa-desktop-nav .spa-nav-link.active::after {
+  width: 100%;
+}
+
+/* Desktop Actions */
+
+.spa-desktop-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.spa-nav-controls,
+.spa-language-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.spa-language-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding-inline: 10px;
+  border: 1px solid var(--gold-border);
+  border-radius: 5px;
+  color: var(--primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.spa-language-option[aria-current="true"],
+.spa-language-option:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-light);
+}
+
+.spa-call-icon {
+  width: 43px;
+  height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--primary);
+  border: 1px solid var(--gold-border);
+  border-radius: 50%;
+
+  transition: all 0.3s ease;
+}
+
+.spa-call-icon:hover {
+  background: var(--primary);
+  color: var(--text-light);
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+/* Premium Booking Button */
+
+.spa-book-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 13px 22px;
+
+
+  border-radius: 5px;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  font-family: var(--font-ui);
+}
+
+.spa-book-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.spa-book-button svg {
+  transition: transform 0.3s ease;
+}
+
+.spa-book-button:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Mobile Toggle */
+
+.spa-mobile-toggle {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  color: var(--primary);
+  background: transparent;
+  border: 1px solid var(--gold-border);
+  border-radius: 5px;
+
+  cursor: pointer;
+}
+
+/* Mobile Menu */
+
+.spa-mobile-menu {
+  display: none;
+  background: var(--background);
+  border-inline-start: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.spa-mobile-overlay {
+  display: none;
+}
+
+/* Keyboard Accessibility */
+
+.spa-navbar a:focus-visible,
+.spa-navbar button:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 5px;
+}
+
+/* =========================================
+   LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+  .spa-nav-container {
+    gap: 18px;
+  }
+
+  .spa-logo {
+    width: 220px;
+  }
+
+  .spa-navbar.scrolled .spa-logo {
+    width: 210px;
+  }
+
+  .spa-desktop-nav {
+    gap: 18px;
+  }
+
+  .spa-nav-link {
+    font-size: 13px;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .spa-book-button {
+    padding: 12px 16px;
+    border-radius: 5px;
+    font-family: var(--font-ui);
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  }
+}
+
+/* =========================================
+   TABLET & MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 1140px) {
+  .spa-desktop-nav,
+  .spa-desktop-actions {
+    display: none;
+  }
+
+  .spa-mobile-toggle {
+    display: inline-flex;
+    color: var(--primary);
+    border: 1px solid var(--gold-border);
+  }
+
+  .spa-nav-container,
+  .spa-navbar.scrolled .spa-nav-container {
+    min-height: 75px;
+  }
+
+  .spa-mobile-overlay {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+
+    height: 100vh;
+    height: 100dvh;
+
+    background: color-mix(in srgb, var(--primary-dark) 68%, transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .spa-mobile-menu {
+    display: block;
+
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+
+    width: 100%;
+    max-width: 420px;
+
+    max-height: calc(100dvh - 75px);
+    overflow-y: auto;
+
+    background: var(--background);
+
+    border-inline-start: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+
+    transition:
+      transform 0.35s ease,
+      opacity 0.35s ease,
+      visibility 0.35s ease;
+  }
+
+  .spa-mobile-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .spa-mobile-inner {
+    padding: 30px;
+  }
+
+
+  .spa-mobile-inner nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .spa-mobile-inner .spa-nav-link {
+    font-size: 17px;
+    padding: 16px 0;
+
+    border-bottom: 1px solid var(--border);
+  }
+
+  .spa-mobile-inner .spa-nav-link.active {
+    color: var(--gold-ink);
+    padding-inline-start: 12px;
+    border-inline-start: 2px solid var(--gold-border);
+  }
+
+  .spa-mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .spa-mobile-actions .spa-book-button {
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+  }
+
+  .spa-mobile-call,
+  .spa-mobile-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 20px;
+
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .spa-mobile-call {
+    color: var(--primary);
+    border: 1px solid var(--gold-border);
+  }
+
+  .spa-mobile-whatsapp {
+    color: var(--white);
+    background: var(--whatsapp);
+  }
+
+
+}
+
+/* Small Mobile Devices */
+
+@media (max-width: 480px) {
+  .spa-nav-container {
+    width: 92%;
+    gap: 8px;
+  }
+
+  .spa-brand {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .spa-logo,
+  .spa-navbar.scrolled .spa-logo {
+    width: min(200px, 39vw);
+    max-width: 100%;
+  }
+
+  .spa-language-option {
+    padding-inline: 8px;
+  }
+
+  .spa-nav-container,
+  .spa-navbar.scrolled .spa-nav-container {
+    min-height: 70px;
+  }
+
+  .spa-mobile-menu {
+    max-width: 100%;
+    max-height: calc(100dvh - 70px);
+    background: var(--background);
+    border-inline-start: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .spa-mobile-inner {
+    padding: 24px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .spa-navbar *,
+  .spa-navbar *::after,
+  .spa-navbar *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}

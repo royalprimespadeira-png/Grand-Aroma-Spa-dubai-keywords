@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond.woff2") format("woff2");
+  font-weight: 500 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("/fonts/lato-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("/fonts/lato-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/montserrat.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --primary: #123a34;
+  --primary-dark: #0d2925;
+  --gold: #c58a2a;
+  --gold-light: #e5c17b;
+  --gold-border: #bfa064;
+  --gold-ink: #805516;
+  --background: #f7f3e9;
+  --background-secondary: #eae2d2;
+  --white: #ffffff;
+  --text: #55564d;
+  --text-light: #f7f3e9;
+  --text-light-muted: #e3d9c6;
+  --border: #d8c9a9;
+  --shadow: 0 8px 30px rgba(18, 58, 52, 0.10);
+  --whatsapp: #126340;
+  --whatsapp-light: #ace7bf;
+  --heading: var(--primary);
+  --foreground: var(--text);
+  --muted: var(--text);
+  --accent: var(--gold-ink);
+  --action-line: var(--border);
+  --whatsapp-ink: var(--whatsapp);
+  --focus: var(--gold-ink);
+  --font-body: "Lato", Arial, sans-serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-section: "Playfair Display", Georgia, serif;
+  --font-ui: "Montserrat", Arial, sans-serif;
+}
+
+:root[dir="rtl"] {
+  --font-body: Tahoma, Arial, sans-serif;
+  --font-heading: var(--font-body);
+  --font-section: var(--font-body);
+  --font-ui: var(--font-body);
+}
+
+:root[dir="rtl"] :is(.lucide-arrow-left, .lucide-arrow-right, .lucide-chevron-left, .lucide-chevron-right) {
+  scale: -1 1;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-beige: var(--background-secondary);
+  --color-foreground: var(--text);
+  --color-emerald: var(--primary);
+  --color-deep-emerald: var(--primary-dark);
+  --color-ivory: var(--text-light);
+  --color-muted-ivory: var(--text-light-muted);
+  --color-gold: var(--gold);
+  --color-champagne: var(--gold-light);
+  --color-gold-ink: var(--gold-ink);
+  --color-line: var(--border);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--font-body);
+  }
+
+  :where(h1, h2, h3, h4) {
+    color: var(--heading);
+    font-family: var(--font-section);
+  }
+
+  h1 {
+    font-family: var(--font-heading);
+  }
+
+  :where(a, button, summary):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.dark-section {
+  --heading: var(--gold-light);
+  --foreground: var(--text-light);
+  --muted: var(--text-light-muted);
+  --accent: var(--gold-light);
+  --action-line: color-mix(in srgb, var(--gold-border) 52%, transparent);
+  --whatsapp-ink: var(--whatsapp-light);
+  --focus: var(--gold-light);
+  background-color: var(--primary-dark);
+  color: var(--text-light);
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--primary-dark);
+  border: 1px solid var(--gold);
+  font-family: var(--font-ui);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-light);
+}
+
+.dark-section .btn-primary:hover {
+  background-color: var(--gold-light);
+  border-color: var(--gold-light);
+  color: var(--primary-dark);
+}
+
+.btn-whatsapp {
+  border: 1px solid var(--whatsapp-ink);
+  color: var(--whatsapp-ink);
+  font-family: var(--font-ui);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.btn-whatsapp:hover {
+  border-color: var(--whatsapp);
+  background: var(--whatsapp);
+  color: var(--white);
 }
