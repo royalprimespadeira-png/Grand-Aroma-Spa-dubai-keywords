@@ -71,7 +71,7 @@ export default function OfferPopup({ locale = "en" } = {}) {
     >
       <div className="offer-popup-photo" aria-hidden="true">
         <Image
-          src="/images/services/spa-hero.webp"
+          src="/images/hero/10.png"
           alt=""
           fill
           sizes="(max-width: 32rem) calc(100vw - 1.75rem), 30rem"
